@@ -1,0 +1,66 @@
+TC14 - Sinh bao cao human-readable + JSON, so lieu nhat quan
+
+IDS SECURITY REPORT
+Period: 2026-11-15 00:00:00 -> 2026-11-15 23:59:00
+Total alerts: 8 | Total events: 13 | Critical: 3 | High: 3 | Medium: 1 | Low: 1
+Top SID: 1001 (5)
+Top source: 10.0.0.5 (8)
+
+-- Top SID --
+  1001                   alerts=3     events=5  Directory traversal detected
+  1005                   alerts=1     events=3  SMTP relay attempt
+  1002                   alerts=2     events=2  Windows shell command
+
+-- Classtype --
+  web-application-attack alerts=3     events=5
+  policy-violation       alerts=1     events=3
+  attempted-admin        alerts=2     events=2
+
+-- Top source IP --
+  10.0.0.5               alerts=4     events=8
+  10.0.0.7               alerts=2     events=3
+  10.0.0.8               alerts=1     events=1
+
+-- Top destination IP --
+  192.168.1.20           alerts=5     events=7
+  192.168.1.25           alerts=1     events=3
+  8.8.8.8                alerts=1     events=2
+
+-- Transport protocol --
+  TCP                    alerts=7     events=11
+  UDP                    alerts=1     events=2
+
+-- Application protocol --
+  DNS                    alerts=1     events=2
+  HTTP                   alerts=5     events=7
+  NONE                   alerts=1     events=1
+  SMTP                   alerts=1     events=3
+
+-- Alerts per hour --
+  2026-11-15 10:00       alerts=4     events=7
+  2026-11-15 11:00       alerts=3     events=3
+  2026-11-15 12:00       alerts=1     events=3
+
+  [PASS] tao ca file .txt va .json
+  [PASS] text co tieu de
+  [PASS] text ghi ro khoang thoi gian
+  [PASS] text co so lieu tong quan
+  [PASS] text co Top SID/source
+  [PASS] text co muc 'Top SID'
+  [PASS] text co muc 'Classtype'
+  [PASS] text co muc 'Top source IP'
+  [PASS] text co muc 'Top destination IP'
+  [PASS] text co muc 'Transport protocol'
+  [PASS] text co muc 'Application protocol'
+  [PASS] text co muc 'Alerts per hour'
+  [PASS] JSON giong het report da build
+  [PASS] JSON total_alerts khop repository
+  [PASS] JSON total_events khop repository
+  [PASS] JSON ton trong top_n=3
+  report.py exit=0
+  [PASS] report.py CLI chay va in bao cao
+  [PASS] CLI va API cho cung so lieu
+  [PASS] --from sai dinh dang -> bao loi gon
+  [PASS] bao cao rong van render hop le
+
+=== TC14 PASSED ===
