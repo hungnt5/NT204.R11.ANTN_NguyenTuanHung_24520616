@@ -1,0 +1,17 @@
+[OK]   TC01 tc01_valid_detection.py
+[OK]   TC02 tc02_priority_severity.py
+[OK]   TC03 tc03_missing_fields.py
+[OK]   TC04 tc04_filter_severity.py
+[OK]   TC05 tc05_filter_sid.py
+[OK]   TC06 tc06_distinct_events.py
+[OK]   TC07 tc07_aggregate_window.py
+[OK]   TC08 tc08_outside_window.py
+[OK]   TC09 tc09_repository.py
+[OK]   TC10 tc10_query.py
+[OK]   TC11 tc11_severity_stats.py
+[OK]   TC12 tc12_top_sid_ip.py
+[OK]   TC13 tc13_protocol_time.py
+[OK]   TC14 tc14_report_output.py
+[OK]   TC15 tc15_end_to_end.py
+
+15/15 test case PASSED: TC01 TC02 TC03 TC04 TC05 TC06 TC07 TC08 TC09 TC10 TC11 TC12 TC13 TC14 TC15
