@@ -1,0 +1,17 @@
+TC05 - Suppress theo SID: khong luu nhu alert thong thuong
+
+  suppressed_sids = [5001, 5002]
+    sid=5001 -> suppressed ['sid 5001 bi suppress trong config']
+    sid=5001 -> suppressed ['sid 5001 bi suppress trong config']
+    sid=5002 -> suppressed ['sid 5002 bi suppress trong config']
+    sid=5003 -> created    []
+
+  repository: [5003] | stats: {'received': 4, 'created': 1, 'aggregated': 0, 'partial': 0, 'filtered': 0, 'suppressed': 3, 'rejected': 0}
+  [PASS] SID bi suppress khong co trong repository
+  [PASS] SID khac van luu binh thuong
+  [PASS] dem dung 3 event bi suppress
+  [PASS] query theo SID suppress tra rong
+  [PASS] chi 1 alert duoc tao
+  [PASS] suppress duoc tinh rieng, khong lan voi filter severity
+
+=== TC05 PASSED ===
