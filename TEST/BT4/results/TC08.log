@@ -1,0 +1,21 @@
+TC08 - Event ngoai cua so -> tao alert/nhom moi
+
+  window = 60s
+    10:00:00 -> created    A000001 count=1
+    10:00:30 -> aggregated A000001 count=2
+    10:01:01 -> created    A000002 count=1
+    10:01:30 -> aggregated A000002 count=2
+    10:05:00 -> created    A000003 count=1
+  [PASS] 10:01:01 (61s sau first_seen) tao nhom moi
+  [PASS] nhom 1 va nhom 2 khac alert_id
+  [PASS] 10:01:30 gom vao nhom 2
+  [PASS] 10:05:00 tao nhom 3
+
+  repository: [('A000001', 2, '10:00:00', '10:00:30'), ('A000002', 2, '10:01:01', '10:01:30'), ('A000003', 1, '10:05:00', '10:05:00')]
+  [PASS] count tung nhom = [2, 2, 1]
+  [PASS] nhom 1 dong o 10:00:30
+  [PASS] aggregation.enabled=false -> 3 event = 3 alert
+  nhom con trong bo nho sau 10 phut: [8102]
+  [PASS] nhom het han bi loai khoi bang aggregate
+
+=== TC08 PASSED ===
