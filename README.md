@@ -147,14 +147,24 @@ python3 run_all.py
 | Mở rộng | T18-T19 | Các nhánh xử lý lỗi và trường hợp biên |
 
 ```bash
-# Bài 4 - chạy 15 test case, kết quả ghi vào TEST/BT4/results/TCxx.log
+# Bài 4 - chạy 16 test case, kết quả ghi vào TEST/BT4/results/TCxx.log
 cd TEST/BT4
 python3 run_all.py
 ```
 
 **Test bài 4:** TC01-TC14 theo đề (Alert Object, severity, event thiếu trường, lọc severity/SID, aggregation
 trong/ngoài cửa sổ, repository, truy vấn, thống kê, Top-N, protocol/thời gian, report text + JSON);
-TC15 mở rộng chạy end-to-end từ pcap → Core Engine → Alert → Report. Dữ liệu mẫu: `TEST/BT4/data/sample_detections.jsonl`.
+TC15 mở rộng chạy end-to-end từ pcap → Core Engine → Alert → Report; TC16 mở rộng kiểm tra các nhánh lỗi
+(config sai, dữ liệu rác, CLI `report.py`). Dữ liệu mẫu: `TEST/BT4/data/sample_detections.jsonl`.
+
+**Độ bao phủ mã nguồn bài 4: 100%** (cả line và branch) trên `alert_*.py` và `report.py`
+(xem `TEST/BT4/results/COVERAGE.log`). Đo lại bằng:
+
+```bash
+cd TEST/BT4
+for t in tc*.py; do python3 -m coverage run -a --branch --include='../../alert_*.py,../../report.py' $t; done
+python3 -m coverage report -m
+```
 
 **Độ bao phủ mã nguồn: 95%** (xem `TEST/BT3/results/COVERAGE.log`). Đo lại bằng:
 
