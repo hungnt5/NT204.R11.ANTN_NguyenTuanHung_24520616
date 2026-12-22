@@ -1,0 +1,19 @@
+TC07 - Event lap trong cua so -> gom nhom; count, first_seen, last_seen chinh xac
+
+  window = 60s, khoa = SID + src_ip + dst_ip
+    10:00:00 -> created    A000001 count=1 first=2026-11-15T10:00:00.000 last=2026-11-15T10:00:00.000
+    10:00:15 -> aggregated A000001 count=2 first=2026-11-15T10:00:00.000 last=2026-11-15T10:00:15.000
+    10:00:40 -> aggregated A000001 count=3 first=2026-11-15T10:00:00.000 last=2026-11-15T10:00:40.000
+    10:01:00 -> aggregated A000001 count=4 first=2026-11-15T10:00:00.000 last=2026-11-15T10:01:00.000
+  [PASS] event dau tien tao nhom
+  [PASS] 3 event sau duoc aggregate
+  [PASS] cung 1 alert_id
+  [PASS] count = 4
+  [PASS] first_seen = event dau
+  [PASS] last_seen = event cuoi (bien cua so, inclusive)
+  [PASS] repository chi co 1 alert
+  [PASS] repository duoc cap nhat count/last_seen
+  [PASS] stats: 1 created, 3 aggregated
+  [PASS] event den tre trong cua so: count tang, last_seen giu nguyen
+
+=== TC07 PASSED ===
