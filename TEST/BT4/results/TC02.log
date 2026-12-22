@@ -1,0 +1,26 @@
+TC02 - Anh xa priority -> severity theo cau hinh
+
+  severity_map (config/alert.json): {'1': 'CRITICAL', '2': 'HIGH', '3': 'MEDIUM', '4': 'LOW'}, default=LOW
+    priority=1 -> CRITICAL
+  [PASS] priority 1 -> CRITICAL
+    priority=2 -> HIGH
+  [PASS] priority 2 -> HIGH
+    priority=3 -> MEDIUM
+  [PASS] priority 3 -> MEDIUM
+    priority=4 -> LOW
+  [PASS] priority 4 -> LOW
+  [PASS] khong co priority -> default_severity
+  [PASS] priority ngoai bang -> default_severity
+  [PASS] priority dang chuoi '2' van map dung
+  [PASS] priority rac -> default, khong crash
+
+  config tuy bien: {'1': 'HIGH', '2': 'MEDIUM', '3': 'LOW', '4': 'LOW'}, default=MEDIUM
+  [PASS] config tuy bien: priority 1 -> HIGH
+  [PASS] config tuy bien: priority 3 -> LOW
+  [PASS] config tuy bien: default -> MEDIUM
+  config sai -> ValueError: severity khong hop le trong config: SUPER
+  [PASS] severity khong hop le trong config bi bao loi
+  top_n sai -> ValueError: report.top_n phai la so nguyen > 0
+  [PASS] report.top_n <= 0 bi bao loi
+
+=== TC02 PASSED ===
