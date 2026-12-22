@@ -1,0 +1,22 @@
+TC10 - Truy van theo thoi gian ket hop severity/SID/IP/protocol
+
+  Nap 13 detection mau -> 8 alert
+    10:00 -> 10:59:59                                -> [('A000001', 1001), ('A000002', 1001), ('A000003', 1002), ('A000004', 1003)]
+    10:00 -> 10:59:59 + severity=CRITICAL            -> [('A000001', 1001), ('A000002', 1001)]
+    11:00 -> 12:59 + src_ip=10.0.0.5                 -> [('A000008', 1005)]
+    ca ngay + sid=1001                               -> [('A000001', 1001), ('A000002', 1001), ('A000006', 1001)]
+    ca ngay + dst_ip=192.168.1.20 + protocol=TCP     -> [('A000001', 1001), ('A000002', 1001), ('A000005', 1004), ('A000006', 1001), ('A000007', 1002)]
+    10:00:30 -> 10:00:40 (giua nhom 1001)            -> [('A000001', 1001)]
+    2025 (khong co du lieu)                          -> []
+  [PASS] khung 10h co 4 alert
+  [PASS] 10h + CRITICAL -> 2 alert
+  [PASS] 11h-12h + src 10.0.0.5 -> chi sid 1005
+  [PASS] sid 1001 -> 3 nhom, 5 event
+  [PASS] dst 192.168.1.20 + TCP -> 5 alert
+  [PASS] khoang nam trong [first_seen,last_seen] van tim thay nhom
+  [PASS] khoang khong co du lieu -> rong
+
+  tieu chi la -> ValueError: tieu chi truy van khong ho tro: ['color']
+  [PASS] tieu chi khong ho tro bi bao loi ro rang
+
+=== TC10 PASSED ===
