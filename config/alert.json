@@ -1,0 +1,32 @@
+{
+  "severity_map": {
+    "1": "CRITICAL",
+    "2": "HIGH",
+    "3": "MEDIUM",
+    "4": "LOW"
+  },
+  "default_severity": "LOW",
+  "filter": {
+    "min_severity": "LOW",
+    "suppressed_sids": [],
+    "ignore_src_ips": [],
+    "ignore_dst_ips": [],
+    "protocols": []
+  },
+  "aggregation": {
+    "enabled": true,
+    "window_seconds": 60
+  },
+  "storage": {
+    "type": "sqlite",
+    "path": "logs/alerts.db"
+  },
+  "output": {
+    "console": true,
+    "file": "logs/alerts_short.log"
+  },
+  "report": {
+    "top_n": 5,
+    "output_dir": "logs/reports"
+  }
+}
