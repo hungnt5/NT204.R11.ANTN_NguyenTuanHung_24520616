@@ -1,0 +1,22 @@
+TC15 (mo rong) - End-to-end: pcap -> Core Engine -> Alert -> Report
+
+  pcap: e2e.pcap | packets=13 | detection=28
+  alert stats: {'received': 28, 'created': 12, 'aggregated': 16, 'partial': 0, 'filtered': 0, 'suppressed': 0, 'rejected': 0}
+  summary    : {'total_alerts': 12, 'total_events': 28, 'severity': {'CRITICAL': 2, 'HIGH': 2, 'MEDIUM': 8, 'LOW': 0}}
+    sid=100008  alerts=3 events=10 HTTP traffic both directions
+    sid=100009  alerts=3 events=10 Traffic from internal network
+    sid=100001  alerts=1 events=2 Directory traversal detected
+    sid=100003  alerts=1 events=2 HTTP GET request
+    sid=100002  alerts=1 events=1 SQL injection attempt
+  [PASS] Core Engine sinh duoc Detection Event
+  [PASS] moi Detection Event cua Core Engine deu hop le voi Alert Module
+  [PASS] tong count trong report = so Detection Event
+  [PASS] so alert trong report = so alert da tao
+  [PASS] aggregation giam so alert so voi detection
+  [PASS] report co traversal, SQLi va DNS
+
+  alerts_short.log (12 dong), vi du: [A000001] HIGH     sid=100006 SYN to privileged port | TCP 10.0.0.5:51000 -> 10.0.0.9:80 | count=1
+  [PASS] file output ngan gon co 1 dong / alert moi
+  [PASS] storage.path tuong doi duoc dat theo base_dir
+
+=== TC15 PASSED ===
