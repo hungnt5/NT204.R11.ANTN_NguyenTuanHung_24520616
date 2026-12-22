@@ -1,0 +1,42 @@
+TC16 (mo rong) - Cac nhanh loi, cau hinh sai va CLI report.py
+
+  [1] validate_config
+    window_seconds = -1          -> ValueError: aggregation.window_seconds phai >= 0
+  [PASS] window_seconds am bi tu choi
+    storage.type = mysql         -> ValueError: storage.type chi ho tro 'sqlite'
+  [PASS] storage.type khac sqlite bi tu choi
+    top_n = '5' (chuoi)          -> ValueError: report.top_n phai la so nguyen > 0
+  [PASS] top_n khong phai so nguyen bi tu choi
+
+  [2] parse_time va port
+  [PASS] parse_time nhan datetime tra ve nguyen
+  [PASS] parse_time(True) khong bi hieu nham la epoch 1
+  [PASS] parse_time kieu la -> None
+  [PASS] epoch qua lon -> None, khong crash
+    src_port='abc' -> None, dst_port=70000 -> None
+  [PASS] port rac / ngoai 0-65535 -> None
+
+  [3] ignore_dst_ips
+    dst=192.168.1.20 -> filtered ['dst_ip 192.168.1.20 nam trong ignore list']
+  [PASS] dst_ip trong ignore list bi loai
+
+  [4] make_output
+  [PASS] console in alert dang ngan gon
+  [PASS] tat console va file -> khong co output
+
+  [5] report.py main()
+    --from 10:00 --to 10:59 --top-n 3 -> exit=0
+  [PASS] CLI in bao cao khung 10h (4 alert)
+  [PASS] --top-n 3 ghi de top_n=2 trong config
+  [PASS] khong truyen --top-n -> dung top_n trong config
+    --from sai   -> exit=2 | tc16_edge_paths.py: error: argument --from: thoi gian khong hop le: hom qua (dung YYYY-MM-DD HH:MM)
+  [PASS] --from sai: argparse bao loi gon
+    --top-n 0    -> exit=2 | tc16_edge_paths.py: error: argument --top-n: top-n phai la so nguyen > 0: 0
+  [PASS] --top-n 0: argparse bao loi gon
+    --top-n abc  -> exit=2 | tc16_edge_paths.py: error: argument --top-n: top-n phai la so nguyen > 0: abc
+  [PASS] --top-n abc: argparse bao loi gon
+    DB chua ton tai -> exit=0 | [!] Chua co du lieu alert: /root/tmp/bt4_tc16_bm86m5v5/chua_co/alerts.db
+  [PASS] chua co DB: canh bao + bao cao rong hop le
+  [PASS] chay report.py nhu script, exit 0
+
+=== TC16 PASSED ===
