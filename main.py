@@ -7,12 +7,14 @@ from parsers import parse_packet
 from detectors import PortScanDetector, BruteForceDetector, DNSAnomalyDetector, SYNFloodDetector
 from detection_event import format_detection_event
 from pipeline import IDSPipeline
+from alert_service import build_alert_service
 from alert import RESET
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOAD_LOG = os.path.join(BASE_DIR, "logs", "rule_load.log")
 
 pipeline = IDSPipeline()
+alerts = build_alert_service()
 port_scan = PortScanDetector()
 brute_force = BruteForceDetector()
 dns_anomaly = DNSAnomalyDetector()
@@ -35,8 +37,10 @@ def process_packet(packet):
             dns_anomaly.analyze(parsed)
 
     # Bai 2 + 3: day chuyen chinh -> Detection Event
+    # Bai 4: Detection Event -> Alert Module (loc, gom, luu)
     for detection in pipeline.process(packet):
         print(format_detection_event(detection))
+        alerts.handle(detection)
 
 
 def print_load_warnings(limit=20):
@@ -87,6 +91,18 @@ def print_engine_summary():
         print(f"  goi bi bo qua  : {r['skipped']}")
 
 
+def print_alert_summary():
+    st = alerts.stats
+    print(f"\n{'=' * 60}")
+    print(f"  ALERT MODULE - {st['created']} alert moi")
+    print("=" * 60)
+    print(f"  detection nhan : {st['received']}")
+    print(f"  gom (aggregate): {st['aggregated']} | partial: {st['partial']}")
+    print(f"  bi loc         : {st['filtered']} | suppress: {st['suppressed']} | reject: {st['rejected']}")
+    print(f"  luu tai        : {alerts.repository.path}")
+    print("  bao cao        : python3 report.py --from 'YYYY-MM-DD HH:MM' --to 'YYYY-MM-DD HH:MM'")
+
+
 def main():
     if len(sys.argv) >= 3 and sys.argv[1] == "--pcap":
         print(f"Đọc file: {sys.argv[2]}\n")
@@ -96,6 +112,8 @@ def main():
         print(f"\nXong. Đã xử lý {pipeline.packet_count} gói tin.")
         print_flow_summary()
         print_engine_summary()
+        print_alert_summary()
+        alerts.close()
         return
 
     interface = sys.argv[1] if len(sys.argv) > 1 else None
@@ -117,6 +135,8 @@ def main():
         print(f"\n\nDừng. Đã xử lý {pipeline.packet_count} gói tin.{RESET}")
         print_flow_summary()
         print_engine_summary()
+        print_alert_summary()
+        alerts.close()
         sys.exit(0)
 
     signal.signal(signal.SIGINT, on_exit)
