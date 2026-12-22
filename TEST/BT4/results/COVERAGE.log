@@ -1,0 +1,14 @@
+# Do do bao phu Alert & Report (bai 4) - chay tu TEST/BT4
+# for t in tc*.py; do python3 -m coverage run -a --branch --include='../../alert_*.py,../../report.py' $t; done
+# python3 -m coverage report -m
+
+Name                                            Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------
+alert_aggregator.py      30      0      6      0   100%
+alert_filter.py          21      0     10      0   100%
+alert_manager.py         94      0     32      0   100%
+alert_repository.py      48      0     14      0   100%
+alert_service.py         61      0     16      0   100%
+report.py               110      0     18      0   100%
+-------------------------------------------------------------------------------------------
+TOTAL                                             364      0     96      0   100%
