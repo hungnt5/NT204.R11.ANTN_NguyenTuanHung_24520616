@@ -1,0 +1,18 @@
+TC06 - Hai event khac nhau -> hai alert/nhom doc lap
+
+    khac SID     -> A000001 (created), A000002 (created)
+  [PASS] khac SID: ca hai deu tao alert moi
+  [PASS] khac SID: alert_id khac nhau
+  [PASS] khac SID: moi nhom count=1
+    khac src_ip  -> A000003 (created), A000004 (created)
+  [PASS] khac src_ip: ca hai deu tao alert moi
+  [PASS] khac src_ip: alert_id khac nhau
+  [PASS] khac src_ip: moi nhom count=1
+    khac dst_ip  -> A000005 (created), A000006 (created)
+  [PASS] khac dst_ip: ca hai deu tao alert moi
+  [PASS] khac dst_ip: alert_id khac nhau
+  [PASS] khac dst_ip: moi nhom count=1
+  [PASS] repository co 6 alert doc lap
+  [PASS] khong co event nao bi gom nham
+
+=== TC06 PASSED ===
