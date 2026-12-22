@@ -1,0 +1,22 @@
+TC04 - Loc theo severity: alert duoi nguong bi loai
+
+  min_severity = HIGH
+    priority=1 -> action=created   severity=CRITICAL []
+    priority=2 -> action=created   severity=HIGH []
+    priority=3 -> action=filtered  severity=- ['severity MEDIUM duoi nguong']
+    priority=4 -> action=filtered  severity=- ['severity LOW duoi nguong']
+  [PASS] CRITICAL (>= HIGH) duoc giu
+  [PASS] HIGH (= nguong) duoc giu
+  [PASS] MEDIUM bi loai
+  [PASS] LOW bi loai
+  [PASS] co ly do loc
+  [PASS] repository chi co alert dat nguong ([4001, 4002])
+  [PASS] dem dung 2 alert bi loc
+
+  ignore_src_ips=[10.0.0.99], protocols=[TCP]: filtered, filtered, created
+  [PASS] src_ip trong ignore list bi loai
+  [PASS] protocol UDP khong theo doi bi loai
+  [PASS] alert TCP binh thuong van duoc giu
+  [PASS] ignore_src_ips chuan hoa IPv6 (0:0:..:1 == ::1)
+
+=== TC04 PASSED ===
