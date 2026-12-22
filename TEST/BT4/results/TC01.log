@@ -1,0 +1,39 @@
+TC01 - Detection Event hop le -> Alert Object du truong, alert_id duy nhat
+
+  action=created
+    alert_id             = A000001
+    sid                  = 100001
+    rev                  = 1
+    msg                  = Directory traversal detected
+    severity             = CRITICAL
+    protocol             = TCP
+    application_protocol = HTTP
+    src_ip               = 10.0.0.5
+    src_port             = 52133
+    dst_ip               = 192.168.1.20
+    dst_port             = 80
+    flow_id              = F123
+    first_seen           = 2026-11-15T10:00:00.000
+    last_seen            = 2026-11-15T10:00:00.000
+    count                = 1
+    status               = valid
+  [PASS] event hop le tao alert moi
+  [PASS] alert_id dang A000001
+  [PASS] giu sid/rev
+  [PASS] giu msg
+  [PASS] dung src/dst IP
+  [PASS] dung src/dst port
+  [PASS] protocol chuan hoa thanh chu hoa
+  [PASS] application_protocol chuan hoa
+  [PASS] giu flow_id
+  [PASS] timestamp chuan hoa ISO
+  [PASS] alert moi: count=1, first=last
+  [PASS] status valid, khong co ly do
+  [PASS] giu thong tin match
+  [PASS] timestamp epoch duoc doi sang ISO
+
+  alert_id da cap: ['A000001', 'A000002', 'A000003', 'A000004', 'A000005', 'A000006', 'A000007']
+  [PASS] 7 alert -> 7 alert_id khac nhau
+  [PASS] alert_id tang dan
+
+=== TC01 PASSED ===
