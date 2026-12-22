@@ -1,6 +1,6 @@
 TC09 - Repository: luu va doc lai alert khong mat truong bat buoc
 
-  db: /root/tmp/bt4_tc09_bktyszce/alerts.db (20480 bytes)
+  db: /root/tmp/bt4_tc09_o0n4c3i1/alerts.db (20480 bytes)
   doc lai 2 alert:
     {'alert_id': 'A000001', 'sid': 9001, 'rev': 1, 'msg': 'Directory traversal detected', 'classtype': 'web-application-attack', 'priority': 1, 'severity': 'CRITICAL', 'protocol': 'TCP', 'application_protocol': 'HTTP', 'src_ip': '10.0.0.5', 'src_port': 52133, 'dst_ip': '192.168.1.20', 'dst_port': 80, 'flow_id': 'F123', 'first_seen': '2026-11-15T10:00:00.000', 'last_seen': '2026-11-15T10:00:20.000', 'count': 2, 'status': 'valid', 'reasons': [], 'match_info': [{'content': '../', 'offset': 5}]}
     {'alert_id': 'A000002', 'sid': 9002, 'rev': 1, 'msg': 'Directory traversal detected', 'classtype': 'web-application-attack', 'priority': 1, 'severity': 'CRITICAL', 'protocol': 'UDP', 'application_protocol': 'DNS', 'src_ip': '10.0.0.5', 'src_port': 52133, 'dst_ip': '192.168.1.20', 'dst_port': 53, 'flow_id': 'F123', 'first_seen': '2026-11-15T10:00:00.000', 'last_seen': '2026-11-15T10:00:00.000', 'count': 1, 'status': 'valid', 'reasons': [], 'match_info': [{'content': 'evil', 'offset': 13}]}
