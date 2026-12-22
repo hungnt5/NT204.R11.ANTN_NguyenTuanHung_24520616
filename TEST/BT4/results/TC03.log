@@ -1,0 +1,33 @@
+TC03 - Event thieu truong / khong hop le: khong crash, co trang thai + ly do
+
+    thieu sid            -> rejected  ["thieu truong bat buoc 'sid'"]
+  [PASS] thieu sid: rejected co ly do
+    thieu src_ip         -> rejected  ["thieu truong bat buoc 'src_ip'"]
+  [PASS] thieu src_ip: rejected co ly do
+    dst_ip rong          -> rejected  ["thieu truong bat buoc 'dst_ip'"]
+  [PASS] dst_ip rong: rejected co ly do
+    thieu timestamp      -> rejected  ["thieu truong bat buoc 'timestamp'"]
+  [PASS] thieu timestamp: rejected co ly do
+    timestamp sai        -> rejected  ["timestamp khong hop le: 'hom qua'"]
+  [PASS] timestamp sai: rejected co ly do
+    sid khong phai so    -> rejected  ["sid khong phai so: 'abc'"]
+  [PASS] sid khong phai so: rejected co ly do
+    IP sai dinh dang     -> rejected  ["src_ip khong hop le: '999.1.1.1'"]
+  [PASS] IP sai dinh dang: rejected co ly do
+    khong phai dict      -> rejected  ['detection event khong phai dict']
+  [PASS] khong phai dict: rejected co ly do
+    None                 -> rejected  ['detection event khong phai dict']
+  [PASS] None: rejected co ly do
+    thieu msg/flow/prio  -> created   ["thieu truong 'msg'", "thieu truong 'priority'", "thieu truong 'flow_id'"]
+  [PASS] thieu truong phu -> partial
+  [PASS] ly do partial neu ro truong thieu
+  [PASS] truong thieu = None nhat quan
+  [PASS] thieu priority -> default severity
+  [PASS] sau cac event loi van xu ly event hop le binh thuong
+
+  stats: {'received': 11, 'created': 2, 'aggregated': 0, 'partial': 1, 'filtered': 0, 'suppressed': 0, 'rejected': 9}
+  [PASS] dem dung 9 event bi reject
+  [PASS] dem dung 1 alert partial
+  [PASS] chi 2 alert duoc luu (partial + hop le)
+
+=== TC03 PASSED ===
