@@ -1,0 +1,36 @@
+TC12 - Xep hang Top-N SID, classtype, source/destination IP
+
+  Top SID:
+    1001                     alerts=3 events=5
+    1005                     alerts=1 events=3
+    1002                     alerts=2 events=2
+    1003                     alerts=1 events=2
+    1004                     alerts=1 events=1
+
+  Classtype:
+    web-application-attack   alerts=3 events=5
+    policy-violation         alerts=1 events=3
+    attempted-admin          alerts=2 events=2
+    bad-unknown              alerts=1 events=2
+    misc-activity            alerts=1 events=1
+
+  Top source IP:
+    10.0.0.5                 alerts=4 events=8
+    10.0.0.7                 alerts=2 events=3
+    10.0.0.8                 alerts=1 events=1
+    10.0.0.9                 alerts=1 events=1
+
+  Top destination IP:
+    192.168.1.20             alerts=5 events=7
+    192.168.1.25             alerts=1 events=3
+    8.8.8.8                  alerts=1 events=2
+    192.168.1.21             alerts=1 events=1
+  [PASS] thu tu Top SID theo so event
+  [PASS] Top SID co so nhom va msg
+  [PASS] classtype xep dung, hoa thi theo ten
+  [PASS] Top source IP dung
+  [PASS] Top destination IP dung
+  [PASS] top_n=2 chi tra 2 dong
+  [PASS] top_n=2 giu dung thu tu
+
+=== TC12 PASSED ===
