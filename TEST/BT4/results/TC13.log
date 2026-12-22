@@ -1,0 +1,12 @@
+TC13 - Thong ke theo transport/application protocol va theo thoi gian
+
+  by_protocol            : {'TCP': {'alerts': 7, 'events': 11}, 'UDP': {'alerts': 1, 'events': 2}}
+  by_application_protocol: {'DNS': {'alerts': 1, 'events': 2}, 'HTTP': {'alerts': 5, 'events': 7}, 'NONE': {'alerts': 1, 'events': 1}, 'SMTP': {'alerts': 1, 'events': 3}}
+  alerts_per_hour        : {'2026-11-15 10:00': {'alerts': 4, 'events': 7}, '2026-11-15 11:00': {'alerts': 3, 'events': 3}, '2026-11-15 12:00': {'alerts': 1, 'events': 3}}
+  [PASS] transport: TCP 7/11, UDP 1/2
+  [PASS] application: HTTP 5/7, DNS 1/2, SMTP 1/3, khong co app 1/1
+  [PASS] theo gio: 10h 4/7, 11h 3/3, 12h 1/3
+  [PASS] tong theo gio = total_alerts
+  [PASS] tong event theo protocol = total_events
+
+=== TC13 PASSED ===
